@@ -1,3 +1,7 @@
+### Unreleased
+
+- fix: the cookie detector no longer writes `cookieDomain` and the `cookieMinutes` expiry into the `cookieOptions` object you pass, so two detectors that share one `cookieOptions` object each write their own cookie (the second one wrote a persistent domain cookie instead of a host-only session cookie). Thanks @stopec [334](https://github.com/i18next/i18next-browser-languageDetector/pull/334)
+
 ### 8.3.1
 
 - fix: the cookie detector decodes the value it reads, so a language cached with an `@` (like `sr@latin`, stored as `sr%40latin`) is detected again on the next load instead of being dropped by the language code check. Thanks @SudeepGowda55 [330](https://github.com/i18next/i18next-browser-languageDetector/pull/330)
