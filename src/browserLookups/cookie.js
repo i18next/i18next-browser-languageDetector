@@ -56,11 +56,9 @@ const serializeCookie = (name, val, options = { path: '/' }) => {
 };
 
 const cookie = {
-  create(name, value, minutes, domain, cookieOptions = { path: '/', sameSite: 'strict' }) {
-    if (minutes) {
-      cookieOptions.expires = new Date();
-      cookieOptions.expires.setTime(cookieOptions.expires.getTime() + (minutes * 60 * 1000));
-    }
+  create(name, value, minutes, domain, options = { path: '/', sameSite: 'strict' }) {
+    const cookieOptions = { ...options };
+    if (minutes) cookieOptions.expires = new Date(Date.now() + (minutes * 60 * 1000));
     if (domain) cookieOptions.domain = domain;
     document.cookie = serializeCookie(name, value, cookieOptions);
   },

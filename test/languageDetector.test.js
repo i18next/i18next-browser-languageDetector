@@ -19,6 +19,21 @@ describe('language detector', () => {
   });
 
   describe('cookie', () => {
+    it('keeps the domain and expiry local to each detector', () => {
+      global.document = { cookie: '' };
+      const cookieOptions = { path: '/app' };
+      const first = new LanguageDetector(i18next.services, {
+        cookieOptions, cookieMinutes: 10, cookieDomain: 'example.com'
+      });
+      const second = new LanguageDetector(i18next.services, { cookieOptions });
+
+      first.cacheUserLanguage('it', ['cookie']);
+      expect(global.document.cookie).to.contain('Domain=example.com');
+      expect(global.document.cookie).to.contain('Expires=');
+      second.cacheUserLanguage('fr', ['cookie']);
+      expect(global.document.cookie).to.be('i18next=fr; Path=/app');
+    });
+
     it('detect', () => {
       global.document = {
         cookie: 'i18next=de'
