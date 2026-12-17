@@ -1,6 +1,7 @@
 ### Unreleased
 
 - fix: the cookie detector no longer writes `cookieDomain` and the `cookieMinutes` expiry into the `cookieOptions` object you pass, so two detectors that share one `cookieOptions` object each write their own cookie (the second one wrote a persistent domain cookie instead of a host-only session cookie). Thanks @stopec [334](https://github.com/i18next/i18next-browser-languageDetector/pull/334)
+- fix: with `lookupFromHashIndex`, the hash detector counts only the route segments before `?`, so `#/app?next=/fr` is no longer detected as `fr` (`#/app/de?next=/fr` still gives `de`). Thanks @stopec [335](https://github.com/i18next/i18next-browser-languageDetector/pull/335)
 
 ### 8.3.1
 
