@@ -132,6 +132,16 @@ describe('language detector', () => {
       const lng = ldH.detect();
       expect(lng).to.contain('es');
     });
+    it('ignores paths in the hash query when looking up a language by index', () => {
+      const detector = new LanguageDetector(i18next.services, {
+        order: ['hash'],
+        lookupFromHashIndex: 1
+      });
+      global.window = { location: { hash: '#/app?next=/fr' } };
+      expect(detector.detect()).to.eql([]);
+      global.window.location.hash = '#/app/de?next=/fr';
+      expect(detector.detect()).to.eql(['de']);
+    });
     it('detect region with digits via lookupFromHashIndex', () => {
       global.window = {
         location: {
