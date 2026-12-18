@@ -94,14 +94,14 @@
     return str;
   };
   const cookie = {
-    create(name, value, minutes, domain, cookieOptions = {
+    create(name, value, minutes, domain, options = {
       path: '/',
       sameSite: 'strict'
     }) {
-      if (minutes) {
-        cookieOptions.expires = new Date();
-        cookieOptions.expires.setTime(cookieOptions.expires.getTime() + minutes * 60 * 1000);
-      }
+      const cookieOptions = {
+        ...options
+      };
+      if (minutes) cookieOptions.expires = new Date(Date.now() + minutes * 60 * 1000);
       if (domain) cookieOptions.domain = domain;
       document.cookie = serializeCookie(name, value, cookieOptions);
     },
@@ -201,7 +201,7 @@
           }
           if (found) return found;
           if (!found && lookupFromHashIndex > -1) {
-            const language = hash.match(/\/([a-zA-Z][a-zA-Z0-9-]*)?/g);
+            const language = hash.split('?', 1)[0].match(/\/([a-zA-Z][a-zA-Z0-9-]*)?/g);
             if (!Array.isArray(language)) return undefined;
             const index = typeof lookupFromHashIndex === 'number' ? lookupFromHashIndex : 0;
             return language[index]?.replace('/', '');
