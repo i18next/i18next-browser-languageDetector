@@ -9,7 +9,7 @@ src/
 bower.json
 gulpfile.js
 karma.conf.js
-rollup.config.js
+rollup.config.mjs
 tsconfig*.json
 tslint.json
 .github
